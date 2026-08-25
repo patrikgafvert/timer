@@ -1,4 +1,4 @@
-#/bin/bash
+#!/bin/bash
 OPENGLV="$(glxinfo | grep 'OpenGL version string' | cut -f4 -d' ' | tr -d '.')"
 echo OpenGL Version $OPENGLV
 
@@ -19,7 +19,7 @@ if [[ ! -f "libraylib.a" ]]; then
 	cd ../../
 fi
 
-gcc -s -o timer timer.c -I. -I ./raylib/src -L raylib/src -l raylib -l m -Wall -Wextra
+gcc -s -o timer timer.c -I. -I ./raylib/src -L raylib/src -l raylib -l m -Wall -Wextra -l X11
 
 upx --best ./timer
 
